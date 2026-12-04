@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { formatFileSize } from './shared/common/format'
 import type { ImageAsset } from './shared/common/contracts/image-library'
-import { FILE_NAME_CONFIG } from './shared/image-library/file-name-config'
+import { imageGroupLabel, IMAGE_GROUP_LABELS } from './shared/image-library/file-name-config'
 import { addPathsToCollection, removePathFromCollection, type Collections } from './shared/collections/model'
 import CollageDialog from './components/CollageDialog.vue'
 import GameDetail from './components/GameDetail.vue'
@@ -295,7 +295,7 @@ const steamCollectionNames = computed(() =>
 const imageCountLabel = computed(() => `${filteredImages.value.length} / ${images.value.length} 张图片`)
 
 function groupDisplayLabel(groupName: string): string {
-  return FILE_NAME_CONFIG[groupName] ?? groupName
+  return imageGroupLabel(groupName)
 }
 
 // 当前收藏夹筛选范围内的图片（仅按收藏夹筛选，不按分类/搜索）
@@ -337,7 +337,7 @@ const imageGroups = computed(() => {
   // 构建 Tab 列表，保留输入顺序
   const tabOrder = [
     ...new Set(
-      [...Object.values(FILE_NAME_CONFIG), ...scoped.map((img) => groupDisplayLabel(img.groupName))].filter(
+      [...IMAGE_GROUP_LABELS, ...scoped.map((img) => groupDisplayLabel(img.groupName))].filter(
         (v, i, a) => a.indexOf(v) === i,
       ),
     ),

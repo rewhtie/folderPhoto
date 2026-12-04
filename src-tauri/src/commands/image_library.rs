@@ -16,18 +16,16 @@ use crate::{
 };
 
 const IMAGE_EXTENSIONS: &[&str] = &["jpg", "jpeg", "png", "webp", "gif", "bmp"];
-const SCAN_KEYWORDS: &[&str] = &[
-    "library_hero.jpg",
-    "library_hero_schinese.jpg",
-    "library_header.jpg",
-    "header_schinese.jpg",
-    "library_header_schinese.jpg",
-    "header.jpg",
-    "logo_schinese.png",
-    "library_capsule.jpg",
-    "library_capsule_schinese.jpg",
-    "library_600x900_schinese.jpg",
-    "library_600x900.jpg",
+/// Steam 缓存里同一类资源会派生出多种变体：语言后缀（_schinese、_english…）、
+/// _blur、_2x、alt assets 以及不同分辨率。按文件名前缀识别，避免新增变体
+/// 被精确匹配的旧白名单静默过滤掉（例如只有 logo_schinese.png 却漏了 logo.png）。
+const SCAN_PREFIXES: &[&str] = &[
+    "library_hero",
+    "library_header",
+    "header",
+    "library_capsule",
+    "library_600x900",
+    "logo",
 ];
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -78,7 +76,8 @@ fn is_target_image(path: &Path) -> bool {
         .and_then(|value| value.to_str())
         .map(str::to_ascii_lowercase)
         .unwrap_or_default();
-    IMAGE_EXTENSIONS.contains(&extension.as_str()) && SCAN_KEYWORDS.contains(&file_name.as_str())
+    IMAGE_EXTENSIONS.contains(&extension.as_str())
+        && SCAN_PREFIXES.iter().any(|prefix| file_name.starts_with(prefix))
 }
 
 fn image_asset(

@@ -5,7 +5,7 @@ import type { ImageAsset } from '../shared/common/contracts/image-library'
 import { pickLocalImages } from '../shared/common/local-image-picker'
 import { recommendationClass } from '../shared/game-review/formatting'
 import type { RankedGameReview } from '../shared/game-review/ranking'
-import { FILE_NAME_CONFIG } from '../shared/image-library/file-name-config'
+import { imageGroupLabel } from '../shared/image-library/file-name-config'
 
 const props = defineProps<{
   games: RankedGameReview[]
@@ -34,7 +34,7 @@ function coverUrl(game: RankedGameReview): string {
 }
 
 function imageTypeLabel(image: ImageAsset): string {
-  return FILE_NAME_CONFIG[image.name.toLocaleLowerCase()] ?? image.name
+  return imageGroupLabel(image.name)
 }
 
 async function openImagePicker(game: RankedGameReview): Promise<void> {
