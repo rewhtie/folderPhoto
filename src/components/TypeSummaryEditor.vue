@@ -56,7 +56,7 @@ const project = ref<TypeSummaryProject>(
   loadStoredProject(window.localStorage) ?? createSeedProject(),
 )
 const selectedGroupId = ref(project.value.groups[0]?.id ?? '')
-const selectedCardId = ref('')
+const selectedCardId = ref(project.value.groups[0]?.cards[0]?.id ?? '')
 
 const currentGroup = computed<TypeSummaryGroup | null>(
   () =>
@@ -1058,7 +1058,7 @@ defineExpose({
               <textarea v-model="selectedCard.title" class="ts-input" rows="2" />
             </label>
             <label class="ts-field">
-              <span>标题断行（每行一段；留空则自动拆分中英文）</span>
+              <span>标题断行（每行一段，拼起来需等于标题；留空自动拆分中英文）</span>
               <textarea
                 :value="selectedCard.breaks.join('\n')"
                 class="ts-input"
@@ -1094,7 +1094,7 @@ defineExpose({
               </label>
             </div>
             <label class="ts-field">
-              <span>标签（每行一个，最多取前 3 个显示）</span>
+              <span>标签（每行一个，全部显示）</span>
               <textarea :value="selectedCard.tags.join('\n')" class="ts-input" rows="2" @input="setTags" />
             </label>
             <label class="ts-field">

@@ -52,6 +52,10 @@ export async function renderSheetToPng(node: HTMLElement, pixelRatio = 2): Promi
   const dataUrl = await toPng(node, {
     pixelRatio,
     cacheBust: true,
+    // html-to-image 内部按 URL 缓存已抓取的图片，默认会去掉 query 当缓存键；
+    // 本项目的封面地址形如 `.../img?path=...`、`.../file?path=...`，
+    // 不带 includeQueryParams 时所有图片会共用第一张的缓存（导出图封面串图）。
+    includeQueryParams: true,
     backgroundColor: SHEET_BACKGROUND,
     width: node.offsetWidth,
     height: node.scrollHeight,

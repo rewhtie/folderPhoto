@@ -143,8 +143,11 @@ describe('分组统计', () => {
   it('副行与页脚文案', () => {
     expect(groupSubLine(group)).toBe('共 3 款　·　30.3 小时　·　均分 4.0')
     expect(footerRight(group)).toBe('共 3 款　·　合计 30.3 小时')
-    expect(footerLeft({ footerName: '联机游戏篇' }, '2026')).toBe(
+    expect(footerLeft({ name: '联机游戏', footerName: '联机游戏篇' }, '2026')).toBe(
       '2026 年度游戏总结　·　联机游戏篇',
+    )
+    expect(footerLeft({ name: '动作游戏', footerName: '' }, '2026')).toBe(
+      '2026 年度游戏总结　·　动作游戏篇',
     )
   })
 

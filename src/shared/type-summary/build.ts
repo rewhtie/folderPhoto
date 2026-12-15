@@ -161,7 +161,10 @@ export function groupSubLine(group: Pick<TypeSummaryGroup, 'cards'>): string {
   return parts.join('　·　')
 }
 
-export function footerLeft(group: Pick<TypeSummaryGroup, 'footerName'>, year: string): string {
+export function footerLeft(
+  group: Pick<TypeSummaryGroup, 'footerName' | 'name'>,
+  year: string,
+): string {
   return `${year} 年度游戏总结　·　${group.footerName || `${group.name}篇`}`
 }
 
