@@ -42,6 +42,7 @@ import {
   saveStoredCustomGames,
 } from '../shared/game-review/storage'
 import { pickLocalImages } from '../shared/common/local-image-picker'
+import { steamLibraryCoverUrl } from '../shared/game-review/cover'
 import { rankGameReviews } from '../shared/game-review/ranking'
 import GameReviewSummary from './GameReviewSummary.vue'
 
@@ -51,6 +52,8 @@ interface CustomReviewGame extends GameReviewItem {
 
 const props = defineProps<{
   games: GameReviewItem[]
+  /** AppID → 当前扫描到的最佳封面地址，用来刷新历史封面 */
+  covers?: Record<string, string>
 }>()
 
 const emit = defineEmits<{
@@ -144,6 +147,48 @@ async function restoreStoredCoverUrls(): Promise<void> {
 }
 
 void restoreStoredCoverUrls()
+
+// 封面逐级降级：当前扫描到的最佳封面 → 存档里的封面 → Steam CDN。
+// 旧版本存下的封面可能指向 Steam 已经清理掉的 library_capsule 变体，单独用存档会 404。
+const coverFallbackStage = reactive<Record<string, number>>({})
+const coverUnavailable = reactive<Record<string, boolean>>({})
+
+function coverCandidates(game: GameReviewItem | CustomReviewGame): string[] {
+  if (isCustomGame(game)) return game.coverUrl ? [game.coverUrl] : []
+
+  const candidates = [props.covers?.[game.appId], game.coverUrl].filter(
+    (url): url is string => Boolean(url),
+  )
+  if (/^\d+$/.test(game.appId)) candidates.push(steamLibraryCoverUrl(game.appId))
+  return [...new Set(candidates)]
+}
+
+function coverUrlOf(game: GameReviewItem | CustomReviewGame): string {
+  if (coverUnavailable[game.appId]) return ''
+
+  const candidates = coverCandidates(game)
+  if (candidates.length === 0) return ''
+
+  return candidates[Math.min(coverFallbackStage[game.appId] ?? 0, candidates.length - 1)]
+}
+
+function handleCoverError(game: GameReviewItem | CustomReviewGame): void {
+  const nextStage = (coverFallbackStage[game.appId] ?? 0) + 1
+  if (nextStage < coverCandidates(game).length) {
+    coverFallbackStage[game.appId] = nextStage
+  } else {
+    coverUnavailable[game.appId] = true
+  }
+}
+
+// 重新扫描后封面来源会变，清掉上一轮的失败状态，让新地址重新尝试加载。
+watch(
+  () => props.covers,
+  () => {
+    for (const appId of Object.keys(coverFallbackStage)) delete coverFallbackStage[appId]
+    for (const appId of Object.keys(coverUnavailable)) delete coverUnavailable[appId]
+  },
+)
 
 watch(
   availableGames,
@@ -279,7 +324,7 @@ function saveGameNameEdit(game: GameReviewItem): void {
     ...draft,
     type: [...draft.type],
     appNameOverride,
-    coverUrl: game.coverUrl,
+    coverUrl: coverUrlOf(game) || game.coverUrl,
   }
   editingGameName.value = null
   persistGameReviews()
@@ -484,7 +529,12 @@ const filteredGames = computed(() =>
   ),
 )
 
-const topGameReviews = computed(() => rankGameReviews(matchingGames.value, drafts, 20))
+const topGameReviews = computed(() =>
+  rankGameReviews(matchingGames.value, drafts, 20).map((game) => ({
+    ...game,
+    coverUrl: coverUrlOf(game),
+  })),
+)
 
 const totalPages = computed(() => Math.max(1, Math.ceil(filteredGames.value.length / pageSize.value)))
 const pageStartIndex = computed(() => (currentPage.value - 1) * pageSize.value)
@@ -784,7 +834,8 @@ function snapshotGameReviews(): void {
       ...(existingReview?.appNameOverride
         ? { appNameOverride: existingReview.appNameOverride }
         : {}),
-      coverUrl: game.coverUrl,
+      // 存当前可用的封面地址，下次没重新扫描时也能直接用。
+      coverUrl: coverUrlOf(game) || game.coverUrl,
       ...draft,
       type: [...draft.type],
     }
@@ -1251,15 +1302,17 @@ onBeforeUnmount(() => {
                         @dragstart.prevent
                       >
                         <img
+                          v-if="coverUrlOf(game)"
                           class="cover-image block h-auto w-full"
                           :class="{ 'is-blurred': drafts[game.appId].coverBlurred }"
-                          :src="game.coverUrl"
+                          :src="coverUrlOf(game)"
                           :alt="game.appName"
                           draggable="false"
+                          @error="handleCoverError(game)"
                         />
                       </div>
                       <button
-                        v-if="game.coverUrl"
+                        v-if="coverUrlOf(game)"
                         class="cover-blur-toggle absolute right-6px top-6px z-2 cursor-pointer border border-[rgba(255,255,255,0.38)] rounded-6px bg-[rgba(15,23,42,0.78)] px-7px py-4px text-11px font-800 leading-none text-white opacity-0 [font-family:inherit] transition-[opacity,background] duration-150"
                         data-export-ignore="true"
                         type="button"

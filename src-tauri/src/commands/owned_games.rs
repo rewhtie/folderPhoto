@@ -2,6 +2,7 @@ use std::{
     collections::{HashMap, HashSet},
     fs,
     path::Path,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 use serde::{Deserialize, Serialize};
@@ -22,6 +23,9 @@ use crate::{
 const OWNED_GAMES_URL: &str = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/";
 const RECENTLY_PLAYED_URL: &str =
     "https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/";
+const SYNC_STAMP_FILE: &str = "owned-games-synced.json";
+// 缓存超过这个时间就重新向 Steam 拉取，避免时长停留在上次手动刷新的值。
+const CACHE_TTL: Duration = Duration::from_secs(300);
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -195,7 +199,18 @@ fn merge_local_playtimes(
     games: Vec<OwnedGame>,
     local_playtimes: &HashMap<u32, u32>,
 ) -> Vec<OwnedGame> {
-    fill_missing_playtimes(games, local_playtimes)
+    let mut games = games;
+    for game in &mut games {
+        // localconfig.vdf 的 Playtime 是当前账号的累计值，每次退游戏都会更新，
+        // 因此比缓存里的旧值更可信：取较大值，避免时长被旧数据锁死。
+        if let Some(minutes) = local_playtimes
+            .get(&game.appid)
+            .filter(|minutes| **minutes > game.playtime_forever)
+        {
+            game.playtime_forever = *minutes;
+        }
+    }
+    games
 }
 
 fn parse_owned_game(value: &Value) -> Option<OwnedGame> {
@@ -230,6 +245,47 @@ fn load_cached_owned_games(app: &AppHandle) -> Result<Option<Vec<OwnedGame>>, St
 fn save_owned_games_cache(app: &AppHandle, games: &[OwnedGame]) -> Result<(), String> {
     let path = storage::data_file(app, "owned-games.json")?;
     storage::write_pretty_json(&path, &games, "游戏缓存")
+}
+
+fn now_seconds() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs())
+        .unwrap_or_default()
+}
+
+fn cache_is_fresh(app: &AppHandle) -> bool {
+    let Some(synced_at) = storage::data_file(app, SYNC_STAMP_FILE)
+        .ok()
+        .and_then(|path| fs::read(path).ok())
+        .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+        .and_then(|value| value.get("syncedAt")?.as_u64())
+    else {
+        return false;
+    };
+    let now = now_seconds();
+    now >= synced_at && now - synced_at < CACHE_TTL.as_secs()
+}
+
+fn save_sync_stamp(app: &AppHandle) -> Result<(), String> {
+    let path = storage::data_file(app, SYNC_STAMP_FILE)?;
+    storage::write_pretty_json(
+        &path,
+        &serde_json::json!({ "syncedAt": now_seconds() }),
+        "同步时间",
+    )
+}
+
+fn cached_result(
+    app: &AppHandle,
+    librarycache: &Path,
+    steam_id: &str,
+    cached: Vec<OwnedGame>,
+) -> Result<OwnedGamesResult, String> {
+    let local = load_local_playtimes(librarycache, steam_id);
+    let games = merge_local_playtimes(cached, &local);
+    save_owned_games_cache(app, &games)?;
+    Ok(OwnedGamesResult { games, error: None })
 }
 
 async fn fetch_owned_api(
@@ -290,21 +346,23 @@ pub async fn fetch_owned_games(
 ) -> Result<OwnedGamesResult, String> {
     let librarycache = state.librarycache_path()?;
     let settings = load_settings_value(&app)?;
+    let cached = load_cached_owned_games(&app)?;
 
-    if !force.unwrap_or(false) {
-        if let Some(cached) = load_cached_owned_games(&app)? {
-            let local = load_local_playtimes(&librarycache, &settings.steam_id);
-            let games = merge_local_playtimes(cached, &local);
-            save_owned_games_cache(&app, &games)?;
-            return Ok(OwnedGamesResult { games, error: None });
+    // 缓存只在最近同步过时才直接用，否则重新拉取，保证时长是最新的。
+    if !force.unwrap_or(false) && cache_is_fresh(&app) {
+        if let Some(cached) = cached.clone() {
+            return cached_result(&app, &librarycache, &settings.steam_id, cached);
         }
     }
 
     if settings.api_key.is_empty() || settings.steam_id.is_empty() {
-        return Ok(OwnedGamesResult {
-            games: Vec::new(),
-            error: Some("未配置 Web API".to_string()),
-        });
+        return match cached {
+            Some(cached) => cached_result(&app, &librarycache, &settings.steam_id, cached),
+            None => Ok(OwnedGamesResult {
+                games: Vec::new(),
+                error: Some("未配置 Web API".to_string()),
+            }),
+        };
     }
 
     let client = state.http().clone();
@@ -330,17 +388,24 @@ pub async fn fetch_owned_games(
 
     let (owned_result, recent_playtimes, local_result) =
         tokio::join!(owned_future, recent_future, local_future);
+    let (app_ids, app_info, local_playtimes) =
+        local_result.map_err(|_| "无法读取本地 Steam 数据".to_string())?;
     let owned_games = match owned_result {
         Ok(games) => games,
         Err(error) => {
-            return Ok(OwnedGamesResult {
-                games: Vec::new(),
-                error: Some(error),
-            });
+            // 联网失败时退回缓存，至少保证界面还有上一次的时长数据。
+            return match cached {
+                Some(cached) => Ok(OwnedGamesResult {
+                    games: merge_local_playtimes(cached, &local_playtimes),
+                    error: Some(error),
+                }),
+                None => Ok(OwnedGamesResult {
+                    games: Vec::new(),
+                    error: Some(error),
+                }),
+            };
         }
     };
-    let (app_ids, app_info, local_playtimes) =
-        local_result.map_err(|_| "无法读取本地 Steam 数据".to_string())?;
     let games = merge_local_playtimes(
         merge_recent_playtimes(
             merge_with_librarycache(owned_games, &app_ids, &app_info),
@@ -349,6 +414,7 @@ pub async fn fetch_owned_games(
         &local_playtimes,
     );
     save_owned_games_cache(&app, &games)?;
+    save_sync_stamp(&app)?;
     Ok(OwnedGamesResult { games, error: None })
 }
 
@@ -386,7 +452,7 @@ mod tests {
     }
 
     #[test]
-    fn merge_keeps_api_time_then_uses_recent_then_local() {
+    fn local_playtime_overrides_stale_values_but_never_lowers_them() {
         let games = vec![
             OwnedGame {
                 appid: 10,
@@ -406,13 +472,20 @@ mod tests {
                 playtime_forever: 0,
                 is_family: Some(true),
             },
+            OwnedGame {
+                appid: 40,
+                name: "保持较大值".into(),
+                playtime_forever: 500,
+                is_family: None,
+            },
         ];
         let recent = HashMap::from([(20, 80)]);
-        let local = HashMap::from([(10, 999), (20, 999), (30, 40)]);
+        let local = HashMap::from([(10, 999), (20, 999), (30, 40), (40, 100)]);
         let result = merge_local_playtimes(merge_recent_playtimes(games, &recent), &local);
-        assert_eq!(result[0].playtime_forever, 120);
-        assert_eq!(result[1].playtime_forever, 80);
+        assert_eq!(result[0].playtime_forever, 999);
+        assert_eq!(result[1].playtime_forever, 999);
         assert_eq!(result[2].playtime_forever, 40);
+        assert_eq!(result[3].playtime_forever, 500);
     }
 
     #[test]

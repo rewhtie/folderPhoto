@@ -10,15 +10,18 @@ import SettingsDialog from './components/SettingsDialog.vue'
 import CareerCollage from './components/CareerCollage.vue'
 import ReviewRank from './components/ReviewRank.vue'
 import GameReview from './components/GameReview.vue'
+import TypeSummaryEditor from './components/TypeSummaryEditor.vue'
 import { addToReviewPool } from './shared/review-rank/pool'
 import type { GameReviewItem } from './shared/game-review/model'
+import type { ExportImage } from './platform/desktop-api'
+import { bestCoverByAppId } from './shared/game-review/cover'
 import { selectedGamesForReview } from './shared/game-review/selection'
 import { tierLabelFromUrl, type TierEntry } from './shared/tier-list/model'
 import { getSavedTheme, nextTheme, saveTheme, type Theme } from './shared/common/theme'
 
 const DEFAULT_LIBRARYCACHE_PATH = 'C:\\Program Files (x86)\\Steam\\appcache\\librarycache'
 
-const activeTab = ref<'browser' | 'career' | 'review' | 'game-review'>('browser')
+const activeTab = ref<'browser' | 'career' | 'review' | 'game-review' | 'type-summary'>('browser')
 const theme = ref<Theme>(getSavedTheme(window.localStorage))
 
 document.documentElement.dataset.theme = theme.value
@@ -63,6 +66,16 @@ const selectedImageUrls = computed(() => {
 })
 
 const gameReviewItems = ref<GameReviewItem[]>([])
+
+// 测评表里的封面每次都按当前扫描结果重新解析，等价于给封面加了 TTL：
+// Steam 换过资源（或清理过缓存的变体）后，重新进测评就能拿到新的封面。
+const gameReviewCovers = computed(() => {
+  const covers: Record<string, string> = {}
+  for (const [appId, image] of bestCoverByAppId(images.value)) {
+    covers[appId] = image.fileUrl
+  }
+  return covers
+})
 
 function reorderGameReviewItems(games: GameReviewItem[]): void {
   gameReviewItems.value = games
@@ -156,6 +169,19 @@ async function importSteamCollections(): Promise<void> {
   }
 }
 
+// 导出时带上游戏名，避免只看到一串 AppID 分不清是哪个游戏。
+function exportImagesFor(paths: string[]): ExportImage[] {
+  const byPath = new Map(images.value.map((image) => [image.absolutePath, image]))
+
+  return paths.map((path) => {
+    const image = byPath.get(path)
+    if (!image) return { path }
+
+    const label = imageGroupLabel(image.name)
+    return { path, name: [image.appName, label].filter(Boolean).join('_') }
+  })
+}
+
 async function downloadSelected(): Promise<void> {
   if (selectedPaths.value.size === 0) {
     return
@@ -168,7 +194,10 @@ async function downloadSelected(): Promise<void> {
 
   isExporting.value = true
   try {
-    const result = await window.imageLibrary.exportImages(targetDirectory, [...selectedPaths.value])
+    const result = await window.imageLibrary.exportImages(
+      targetDirectory,
+      exportImagesFor([...selectedPaths.value]),
+    )
     const parts = [`新增 ${result.copied} 张`]
     if (result.skipped > 0) {
       parts.push(`已存在跳过 ${result.skipped} 张`)
@@ -227,7 +256,7 @@ async function exportActiveCollection(): Promise<void> {
   isExporting.value = true
 
   try {
-    const result = await window.imageLibrary.exportImages(targetDirectory, [...paths])
+    const result = await window.imageLibrary.exportImages(targetDirectory, exportImagesFor(paths))
     const parts = [`新增 ${result.copied} 张`]
     if (result.skipped > 0) {
       parts.push(`已存在跳过 ${result.skipped} 张`)
@@ -269,7 +298,7 @@ async function exportSteamCollection(name: string): Promise<void> {
   isExporting.value = true
 
   try {
-    const result = await window.imageLibrary.exportImages(targetDirectory, [...paths])
+    const result = await window.imageLibrary.exportImages(targetDirectory, exportImagesFor(paths))
     const parts = [`新增 ${result.copied} 张`]
     if (result.skipped > 0) {
       parts.push(`已存在跳过 ${result.skipped} 张`)
@@ -629,6 +658,16 @@ async function selectDirectory(): Promise<void> {
         @click="activeTab = 'game-review'"
       >
         游戏测评
+      </button>
+      <button
+        class="cursor-pointer border-0 rounded-10px bg-transparent px-18px py-8px text-14px font-700 text-[var(--text-muted)]"
+        :class="{
+          '!bg-[var(--accent-background)] !text-[var(--accent)]':
+            activeTab === 'type-summary',
+        }"
+        @click="activeTab = 'type-summary'"
+      >
+        类型总结图
       </button>
       <button
         class="cursor-pointer border-0 rounded-10px bg-transparent px-18px py-8px text-14px font-700 text-[var(--text-muted)]"
@@ -1141,8 +1180,11 @@ async function selectDirectory(): Promise<void> {
     <GameReview
       v-show="activeTab === 'game-review'"
       :games="gameReviewItems"
+      :covers="gameReviewCovers"
       @reorder="reorderGameReviewItems"
     />
+
+    <TypeSummaryEditor v-if="activeTab === 'type-summary'" />
 
     <CollageDialog
       v-if="isCollageDialogOpen"

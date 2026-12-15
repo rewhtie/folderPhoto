@@ -37,6 +37,8 @@ pub fn run() {
             commands::achievements::fetch_api_achievements,
             commands::achievements::cache_achievement_icons,
             commands::achievements::open_achievement_cache_dir,
+            commands::type_summary::scan_image_folder,
+            commands::type_summary::save_summary_images,
         ])
         .run(tauri::generate_context!())
         .expect("error while running SteamImageBrowser");

@@ -6,3 +6,4 @@ pub mod owned_games;
 pub mod settings;
 pub mod steam_collections;
 pub mod tier_list;
+pub mod type_summary;

@@ -1,0 +1,575 @@
+/* 类型总结图编辑器（TypeSummaryEditor.vue）样式：三栏布局（类型列表 / 预览 / 编辑面板）。 */
+
+.ts-editor .ts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border, #2a3345);
+  background: var(--panel-background, #151c2c);
+}
+.ts-editor .ts-bar-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-right: 4px;
+}
+.ts-editor .ts-bar-logo {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--text-bright, #f8fafc);
+  white-space: nowrap;
+}
+.ts-editor .ts-bar-sub {
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+  white-space: nowrap;
+}
+.ts-editor .ts-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ts-editor .ts-bar-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  white-space: nowrap;
+}
+.ts-editor .ts-bar-hint {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-soft, #b6c2d6);
+}
+.ts-editor .ts-bar-export {
+  margin-left: auto;
+}
+
+.ts-editor .ts-input {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--input-background, #0f1626);
+  border: 1px solid var(--border, #2a3345);
+  border-radius: 7px;
+  color: var(--text-primary, #e5e7eb);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 6px 8px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.ts-editor .ts-input:focus {
+  border-color: var(--accent, #7dd3fc);
+}
+.ts-editor .ts-input::placeholder {
+  color: var(--text-faint, #64748b);
+}
+.ts-editor textarea.ts-input {
+  resize: vertical;
+  min-height: 34px;
+}
+.ts-editor select.ts-input {
+  cursor: pointer;
+}
+.ts-editor .ts-input-path {
+  width: 290px;
+}
+.ts-editor .ts-input-file {
+  width: 220px;
+}
+
+.ts-editor .ts-btn {
+  cursor: pointer;
+  border: 1px solid var(--border, #2a3345);
+  border-radius: 7px;
+  background: var(--panel-background, #182234);
+  color: var(--text-primary, #e5e7eb);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 6px 10px;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.ts-editor .ts-btn:hover:not(:disabled) {
+  border-color: var(--accent, #7dd3fc);
+  color: var(--accent, #7dd3fc);
+}
+.ts-editor .ts-btn:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+.ts-editor .ts-btn-small {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.ts-editor .ts-btn-primary {
+  background: var(--accent-background, rgba(125, 211, 252, 0.14));
+  border-color: var(--accent-border, rgba(125, 211, 252, 0.42));
+  color: var(--accent, #7dd3fc);
+}
+.ts-editor .ts-btn-accent {
+  border-color: var(--accent, #7dd3fc);
+  color: var(--accent, #7dd3fc);
+}
+.ts-editor .ts-btn-danger {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.42);
+}
+.ts-editor .ts-btn-danger:hover:not(:disabled) {
+  border-color: #ef4444;
+  color: #fecaca;
+}
+.ts-editor .ts-btn-armed {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.ts-editor .ts-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+/* ---------- 左侧：类型列表 ---------- */
+.ts-editor .ts-side {
+  width: 208px;
+  flex: 0 0 208px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border, #2a3345);
+  background: var(--panel-background, #131b2b);
+}
+.ts-editor .ts-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft, #b6c2d6);
+  border-bottom: 1px solid var(--border, #2a3345);
+}
+.ts-editor .ts-side-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ts-editor .ts-group-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary, #e5e7eb);
+  padding: 7px 9px;
+  transition: background 0.15s ease;
+}
+.ts-editor .ts-group-item:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+.ts-editor .ts-group-item.active {
+  background: var(--accent-background-soft, rgba(125, 211, 252, 0.1));
+  border-left-color: var(--accent, #7dd3fc);
+}
+.ts-editor .ts-group-name {
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.ts-editor .ts-group-meta {
+  font-size: 11px;
+  color: var(--text-muted, #94a3b8);
+}
+.ts-editor .ts-side-hint {
+  padding: 10px 12px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--text-muted, #94a3b8);
+  border-top: 1px solid var(--border, #2a3345);
+}
+
+/* ---------- 中间：预览 ---------- */
+.ts-editor .ts-preview {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(125, 211, 252, 0.06), transparent 70%),
+    var(--app-background, #0b1120);
+}
+.ts-editor .ts-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border, #2a3345);
+  background: rgba(15, 23, 42, 0.5);
+}
+.ts-editor .ts-preview-meta {
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+  white-space: nowrap;
+}
+.ts-editor .ts-zoom {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ts-editor .ts-zoom-val {
+  min-width: 42px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft, #b6c2d6);
+}
+.ts-editor .ts-preview-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 22px 20px 40px;
+}
+.ts-editor .ts-preview-stage {
+  position: relative;
+  margin: 0 auto;
+}
+.ts-editor .ts-preview-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  transform-origin: top left;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.55);
+  border-radius: 2px;
+}
+
+/* ---------- 右侧：编辑面板 ---------- */
+.ts-editor .ts-inspector {
+  width: 388px;
+  flex: 0 0 388px;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--border, #2a3345);
+  background: var(--panel-background, #131b2b);
+  padding: 4px 0 24px;
+}
+.ts-editor .ts-insp-section {
+  padding: 12px 14px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.ts-editor .ts-insp-section h4 {
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--text-soft, #b6c2d6);
+}
+.ts-editor .ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+}
+.ts-editor .ts-field > span {
+  line-height: 1.4;
+}
+.ts-editor .ts-field-tight {
+  margin-bottom: 6px;
+}
+.ts-editor .ts-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+}
+.ts-editor .ts-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ts-editor .ts-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-soft, #b6c2d6);
+  margin: 4px 0 10px;
+  cursor: pointer;
+}
+.ts-editor .ts-check input {
+  accent-color: var(--accent, #7dd3fc);
+}
+
+.ts-editor .ts-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ts-editor .ts-card-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+.ts-editor .ts-card-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.ts-editor .ts-card-row.active {
+  border-color: var(--accent-border, rgba(125, 211, 252, 0.42));
+  background: var(--accent-background-soft, rgba(125, 211, 252, 0.1));
+}
+.ts-editor .ts-card-pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  padding: 6px 8px;
+}
+.ts-editor .ts-card-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #e5e7eb);
+}
+.ts-editor .ts-card-meta {
+  font-size: 11px;
+  color: var(--text-muted, #94a3b8);
+}
+.ts-editor .ts-card-ops {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 4px;
+}
+.ts-editor .ts-icon-btn {
+  width: 22px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+.ts-editor .ts-icon-btn:hover:not(:disabled) {
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--text-primary, #e5e7eb);
+}
+.ts-editor .ts-icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.ts-editor .ts-icon-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.ts-editor .ts-cover-edit {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.ts-editor .ts-cover-thumb {
+  width: 92px;
+  height: 128px;
+  flex: 0 0 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border, #2a3345);
+  border-radius: 7px;
+  background: #0c111c;
+  color: var(--text-muted, #94a3b8);
+  font-size: 11px;
+}
+.ts-editor .ts-cover-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ts-editor .ts-cover-thumb img.ts-blur-preview {
+  filter: blur(5px);
+  transform: scale(1.12);
+}
+.ts-editor .ts-cover-info {
+  flex: 1;
+  min-width: 0;
+}
+.ts-editor .ts-cover-path {
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-muted, #94a3b8);
+  word-break: break-all;
+}
+.ts-editor .ts-cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+/* ---------- 弹窗：从文件夹选封面 ---------- */
+.ts-editor .ts-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 8, 16, 0.72);
+}
+.ts-editor .ts-modal {
+  width: min(920px, 92vw);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border, #2a3345);
+  border-radius: 14px;
+  background: var(--panel-background, #141d2e);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.6);
+}
+.ts-editor .ts-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border, #2a3345);
+}
+.ts-editor .ts-modal-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-bright, #f8fafc);
+}
+.ts-editor .ts-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+}
+.ts-editor .ts-picker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft, #b6c2d6);
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.ts-editor .ts-picker-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.ts-editor .ts-picker-item.active {
+  border-color: var(--accent, #7dd3fc);
+  background: var(--accent-background-soft, rgba(125, 211, 252, 0.1));
+}
+.ts-editor .ts-picker-item img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+  background: #0c111c;
+}
+.ts-editor .ts-picker-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.ts-editor .ts-modal-empty {
+  padding: 26px 16px;
+  text-align: center;
+}
+
+/* ---------- 离屏导出节点 / 空状态 / Toast ---------- */
+.ts-editor .ts-export-host {
+  position: fixed;
+  left: -20000px;
+  top: 0;
+  width: 1080px;
+  pointer-events: none;
+}
+.ts-editor .ts-empty {
+  padding: 48px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted, #94a3b8);
+}
+.ts-editor .ts-empty-inline {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted, #94a3b8);
+}
+.ts-editor .ts-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 80;
+  transform: translateX(-50%);
+  max-width: 72vw;
+  padding: 10px 18px;
+  border: 1px solid var(--accent-border, rgba(125, 211, 252, 0.42));
+  border-radius: 10px;
+  background: var(--floating-background, #1b2538);
+  color: var(--text-primary, #e5e7eb);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}

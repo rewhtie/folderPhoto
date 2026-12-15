@@ -10,6 +10,8 @@ import type {
   CacheIconsResult,
   DesktopApi,
   ExportResult,
+  PickedLocalImageFile,
+  SaveSummaryImagesResult,
   SteamCollection,
   SteamSettings,
 } from './desktop-api'
@@ -27,8 +29,17 @@ function localPathFromImageUrl(url: string): string | null {
       parsed.hostname === 'steam-image.localhost'
     if (!isCustomProtocol && !isProtocolHost) return null
 
-    const path = decodeURIComponent(parsed.pathname)
-    return /^\/[a-zA-Z]:[\\/]/.test(path) ? path.slice(1) : path
+    let path = decodeURIComponent(parsed.pathname)
+    if (/^\/[a-zA-Z]:[\\/]/.test(path)) path = path.slice(1)
+
+    // Rust 侧 canonicalize() 返回的是 \\?\C:\... 扩展前缀，原样回传会找不到文件；
+    // 先还原 UNC 路径，再剥掉扩展前缀和正斜杠写法。
+    path = path
+      .replace(/^\\\\\?\\UNC\\/i, '\\\\')
+      .replace(/^\\\\\?\\/, '')
+      .replace(/^\/\/\?\//, '')
+
+    return path || null
   } catch {
     return null
   }
@@ -84,8 +95,8 @@ export function createTauriDesktopApi(): DesktopApi {
       return invoke<string | null>('choose_export_directory')
     },
 
-    exportImages(targetDirectory, absolutePaths) {
-      return invoke<ExportResult>('export_images', { targetDirectory, absolutePaths })
+    exportImages(targetDirectory, images) {
+      return invoke<ExportResult>('export_images', { targetDirectory, images })
     },
 
     async saveCollage(buffer, suggestedName) {
@@ -134,6 +145,80 @@ export function createTauriDesktopApi(): DesktopApi {
         }),
       )
       return restored
+    },
+
+    async scanImageFolder(directoryPath) {
+      const result = await invoke<ScanImagesResult>('scan_image_folder', { directoryPath })
+      return scanWithLocalUrls(result)
+    },
+
+    async pickLocalImageFiles(options) {
+      const selected = await open({
+        directory: false,
+        multiple: options?.multiple ?? true,
+        filters: [{
+          name: '图片',
+          extensions: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'],
+        }],
+      })
+      const paths = selectedPaths(selected)
+      if (paths.length === 0) return null
+      try {
+        const authorized = await invoke<string[]>('authorize_local_images', { paths })
+        return paths.map<PickedLocalImageFile>((path, index) => {
+          const canonical = authorized[index] ?? path
+          return {
+            path,
+            url: localImageUrl(canonical),
+            name: path.split(/[\\/]/).pop() ?? 'image',
+          }
+        })
+      } catch {
+        // 混入已删除路径时整批授权会失败，交给上层提示重新选择。
+        return null
+      }
+    },
+
+    async authorizeLocalImagePaths(paths) {
+      const unique = [...new Set(paths.map((path) => path.trim()).filter(Boolean))]
+      const urls: Record<string, string> = {}
+      if (unique.length === 0) return urls
+      try {
+        const authorized = await invoke<string[]>('authorize_local_images', { paths: unique })
+        unique.forEach((path, index) => {
+          urls[path] = localImageUrl(authorized[index] ?? path)
+        })
+        return urls
+      } catch {
+        // 多半是某个封面路径已失效：逐个重试，保住仍然存在的封面。
+        await Promise.all(
+          unique.map(async (path) => {
+            try {
+              const [authorized] = await invoke<string[]>('authorize_local_images', { paths: [path] })
+              if (authorized) urls[path] = localImageUrl(authorized)
+            } catch {
+              // 忽略失效路径。
+            }
+          }),
+        )
+        return urls
+      }
+    },
+
+    saveSummaryImages(targetDirectory, files) {
+      return invoke<SaveSummaryImagesResult>('save_summary_images', { targetDirectory, files })
+    },
+
+    async saveTextFile(suggestedName, content) {
+      const isMarkdown = suggestedName.toLowerCase().endsWith('.md')
+      const extensions = isMarkdown ? ['md'] : ['json']
+      const path = await save({
+        defaultPath: suggestedName,
+        filters: [{ name: isMarkdown ? 'Markdown' : 'JSON', extensions }],
+      })
+      if (!path) return null
+      await writeFile(path, new TextEncoder().encode(content))
+      return path
     },
 
     loadSettings() {

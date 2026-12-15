@@ -1,0 +1,1682 @@
+{
+ "version": 1,
+ "year": "2026",
+ "imageFolder": "C:\\Users\\admin\\Downloads\\26年游戏总结图片\\碎片",
+ "groups": [
+  {
+   "id": "group-online",
+   "name": "联机游戏",
+   "fileStem": "01-联机游戏",
+   "footerName": "联机游戏篇",
+   "note": "注：Pummel Party 未放入「碎片/联机」文件夹，封面取自素材根目录 880940.jpg，按文档记录计入本类。",
+   "cards": [
+    {
+     "id": "card-2622380",
+     "appId": "2622380",
+     "title": "艾尔登法环 黑夜君临",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "魂系"
+     ],
+     "hours": "144.3",
+     "rec": "S+",
+     "rating": 3,
+     "blurb": "应该是目前唯一的联机魂游了，有 FS 本家 boss。",
+     "blur": false,
+     "cover": {
+      "file": "联机/2622380.jpg"
+     }
+    },
+    {
+     "id": "card-3527290",
+     "appId": "3527290",
+     "title": "PEAK",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "肉鸽",
+      "休闲"
+     ],
+     "hours": "51.1",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "协作登山；互帮相助；每周刷新的山、随机的道具，可玩性很高。",
+     "blur": false,
+     "cover": {
+      "file": "联机/3527290.jpg"
+     }
+    },
+    {
+     "id": "card-582010",
+     "appId": "582010",
+     "title": "怪物猎人世界",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "动作",
+      "开放世界"
+     ],
+     "hours": "34.7",
+     "rec": "S",
+     "rating": 3,
+     "blurb": "联机体验独特，人物肢体动作与怪物生态独一档。",
+     "blur": false,
+     "cover": {
+      "file": "联机/582010.jpg"
+     }
+    },
+    {
+     "id": "card-553850",
+     "appId": "553850",
+     "title": "HELLDIVERS™ 绝地潜兵 2",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "射击"
+     ],
+     "hours": "23.3",
+     "rec": "A+",
+     "rating": 4,
+     "blurb": "大场面多，虫子、光能族、机器人几种阵营，体验各异，我比较喜欢打虫子，解锁各种武器新鲜感还是有的。",
+     "blur": false,
+     "cover": {
+      "file": "联机/553850.jpg"
+     }
+    },
+    {
+     "id": "card-1478500",
+     "appId": "1478500",
+     "title": "大步走",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "休闲",
+      "解谜"
+     ],
+     "hours": "15.5",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "不可多得的协作解谜，谜题不难，难在沟通与配合，然后群众总有坏人摸鱼。",
+     "blur": false,
+     "cover": {
+      "file": "联机/1478500.jpg"
+     }
+    },
+    {
+     "id": "card-2695940",
+     "appId": "2695940",
+     "title": "PANICORE (恐慌)",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "恐怖"
+     ],
+     "hours": "7.1",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "人皇步。",
+     "blur": false,
+     "cover": {
+      "file": "联机/2695940.jpg"
+     }
+    },
+    {
+     "id": "card-880940",
+     "appId": "880940",
+     "title": "Pummel Party",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "休闲"
+     ],
+     "hours": "6.4",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "大富翁式派对游戏，小游戏质量参差但玩的其实是氛围。",
+     "blur": false,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Downloads\\26年游戏总结图片\\880940.jpg"
+     }
+    },
+    {
+     "id": "card-728880",
+     "appId": "728880",
+     "title": "Overcooked! 2",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "休闲"
+     ],
+     "hours": "6",
+     "rec": "S",
+     "rating": 4,
+     "blurb": "手忙脚乱，添越乱越好玩，合作厨房的经典形态。",
+     "blur": false,
+     "cover": {
+      "file": "联机/728880.jpg"
+     }
+    },
+    {
+     "id": "card-1904480",
+     "appId": "1904480",
+     "title": "绝对魔权",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "肉鸽",
+      "横版"
+     ],
+     "hours": "5.8",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "动作与手感都很不错。",
+     "blur": false,
+     "cover": {
+      "file": "联机/1904480.jpg"
+     }
+    },
+    {
+     "id": "card-3883570",
+     "appId": "3883570",
+     "title": "勇敢者之试炼 : Invokyr",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "肉鸽"
+     ],
+     "hours": "5.7",
+     "rec": "B+",
+     "rating": 4,
+     "blurb": "随机的骰子有点意思，但可以通过卡建模实现“作弊”，搬运雕像的过程也挺好玩的，缩小、喷火、镜像、黑暗，还有需要队友控制你，有点小巧思。",
+     "blur": false,
+     "cover": {
+      "file": "联机/3883570.jpg"
+     }
+    },
+    {
+     "id": "card-322330",
+     "appId": "322330",
+     "title": "饥荒联机版",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "生存"
+     ],
+     "hours": "5.2",
+     "rec": "",
+     "rating": 0,
+     "blurb": "联机5.2 小时还没摸到乐趣就停了。",
+     "blur": false,
+     "cover": {
+      "file": "联机/322330.jpg"
+     }
+    },
+    {
+     "id": "card-2129530",
+     "appId": "2129530",
+     "title": "生灵重塑",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "解谜",
+      "恐怖"
+     ],
+     "hours": "5.2",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "好像也是市面上第一个2D联机恐怖游戏。除了比不过梦魇2，其他没多大问题。",
+     "blur": false,
+     "cover": {
+      "file": "联机/2129530.jpg"
+     }
+    },
+    {
+     "id": "card-780310",
+     "appId": "780310",
+     "title": "The Riftbreaker 银河破裂者",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "经营",
+      "塔防"
+     ],
+     "hours": "5",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "建造、探索、塔防三条线都在水准上。",
+     "blur": false,
+     "cover": {
+      "file": "联机/780310.jpg"
+     }
+    },
+    {
+     "id": "card-3513600",
+     "appId": "3513600",
+     "title": "女吊",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "恐怖"
+     ],
+     "hours": "4.7",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "全篇只有祠堂那一关的设计有意思。",
+     "blur": false,
+     "cover": {
+      "file": "联机/3513600.jpg"
+     }
+    },
+    {
+     "id": "card-3241660",
+     "appId": "3241660",
+     "title": "R.E.P.O.",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "恐怖"
+     ],
+     "hours": "4.6",
+     "rec": "B+",
+     "rating": 3,
+     "blurb": "联机捡垃圾，怪物会模仿声音。",
+     "blur": false,
+     "cover": {
+      "file": "联机/3241660.jpg"
+     }
+    },
+    {
+     "id": "card-5175310",
+     "appId": "5175310",
+     "title": "我带过最差的一届",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "派对",
+      "休闲"
+     ],
+     "hours": "3.6",
+     "rec": "S",
+     "rating": 3,
+     "blurb": "豆包老师、南北绿豆，确实有梗，玩法也是人越多越有意思。",
+     "blur": false,
+     "cover": {
+      "file": "联机/5175310.jpg"
+     }
+    },
+    {
+     "id": "card-924970",
+     "appId": "924970",
+     "title": "喋血复仇",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "射击"
+     ],
+     "hours": "3.5",
+     "rec": "B",
+     "rating": 1,
+     "blurb": "卡牌掉落，数值加成，有点肉鸽那味。",
+     "blur": false,
+     "cover": {
+      "file": "联机/924970.jpg"
+     }
+    },
+    {
+     "id": "card-641990",
+     "appId": "641990",
+     "title": "逃脱者2",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "解谜",
+      "休闲"
+     ],
+     "hours": "3.5",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "合格的联机甜品，合作越狱找乐子。",
+     "blur": false,
+     "cover": {
+      "file": "联机/641990.jpg"
+     }
+    },
+    {
+     "id": "card-4108000",
+     "appId": "4108000",
+     "title": "机械狂欢",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "休闲"
+     ],
+     "hours": "2",
+     "rec": "S",
+     "rating": 3,
+     "blurb": "派对小游戏合集，小甜品。",
+     "blur": false,
+     "cover": {
+      "file": "联机/4108000.jpg"
+     }
+    },
+    {
+     "id": "card-739630",
+     "appId": "739630",
+     "title": "Phasmophobia 恐鬼症",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "恐怖",
+      "解谜"
+     ],
+     "hours": "1.8",
+     "rec": "B",
+     "rating": 2,
+     "blurb": "玩法设定还不错，联机探鬼的框架经典。",
+     "blur": false,
+     "cover": {
+      "file": "联机/739630.jpg"
+     }
+    },
+    {
+     "id": "card-4001890",
+     "appId": "4001890",
+     "title": "渔力全开",
+     "breaks": [],
+     "tags": [
+      "多人",
+      "射击"
+     ],
+     "hours": "1.8",
+     "rec": "B",
+     "rating": 2,
+     "blurb": "钓鱼外皮下的打枪游戏、升级循环去下一个岛，赌狗炸天翁。",
+     "blur": false,
+     "cover": {
+      "file": "联机/4001890.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-souls",
+   "name": "类魂游戏",
+   "fileStem": "02-类魂游戏",
+   "footerName": "类魂游戏篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-2277560",
+     "appId": "2277560",
+     "title": "明末：渊虚之羽",
+     "breaks": [],
+     "tags": [
+      "魂系",
+      "箱庭"
+     ],
+     "hours": "44.1",
+     "rec": "A",
+     "rating": 5,
+     "blurb": "地图设计是最好的一档，岔路密集、峰回路转；动作加点有深度，“瞬息斩”是不可多得的好设计。",
+     "blur": false,
+     "cover": {
+      "file": "类魂/2277560.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-roguelike-card",
+   "name": "肉鸽 / 卡牌游戏",
+   "fileStem": "03-肉鸽卡牌游戏",
+   "footerName": "肉鸽 / 卡牌游戏篇",
+   "note": "注：游戏王 Master Duel 时长按 2026 年差值 1140.7 − 1138 计为 2.7 小时。",
+   "cards": [
+    {
+     "id": "card-2868840",
+     "appId": "2868840",
+     "title": "杀戮尖塔 2",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "多人",
+      "肉鸽"
+     ],
+     "hours": "268.5",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "卡牌肉鸽的品相最好之一，海量 mod 把可玩性拉满，还能联机，这个赛道top1。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/2868840.jpg"
+     }
+    },
+    {
+     "id": "card-1188930",
+     "appId": "1188930",
+     "title": "超时空方舟",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "肉鸽",
+      "RPG"
+     ],
+     "hours": "47.8",
+     "rec": "B+",
+     "rating": 4,
+     "blurb": "独一档的玩法，机制设计非常丰富，已经到了复杂的程度，光是一个血条就分（绿、黑、红），针对这三种还有不同的回奶方式，阵容还有职业搭配。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/1188930.jpg"
+     }
+    },
+    {
+     "id": "card-3444020",
+     "appId": "3444020",
+     "title": "我在地府打麻将",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "肉鸽"
+     ],
+     "hours": "40.1",
+     "rec": "S",
+     "rating": 4,
+     "blurb": "肉鸽麻将，遗物与能力构筑流派。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/3444020.jpg"
+     }
+    },
+    {
+     "id": "card-2062430",
+     "appId": "2062430",
+     "title": "BALL x PIT — 球比伦战记",
+     "breaks": [],
+     "tags": [
+      "肉鸽",
+      "经营",
+      "休闲",
+      "弹幕"
+     ],
+     "hours": "38.3",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "类打砖块+肉鸽+基地建造，弹珠能力与融合变化让可玩性变得很高。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/2062430.jpg"
+     }
+    },
+    {
+     "id": "card-2842800",
+     "appId": "2842800",
+     "title": "尸姬之梦",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "肉鸽"
+     ],
+     "hours": "34.5",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "类《月圆之夜》，角色流派很多，要对着 boss 机制配阵容，数值爆炸很上头。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/2842800.jpg"
+     }
+    },
+    {
+     "id": "card-1915510",
+     "appId": "1915510",
+     "title": "降妖散记",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "肉鸽"
+     ],
+     "hours": "16.4",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "水墨风+山海经 美术风格，角色设计挺新颖的，有记忆点。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/1915510.jpg"
+     }
+    },
+    {
+     "id": "card-3100370",
+     "appId": "3100370",
+     "title": "地狱黑杰克 Black Jacket",
+     "breaks": [
+      "地狱黑杰克",
+      "Black Jacket"
+     ],
+     "tags": [
+      "卡牌",
+      "肉鸽"
+     ],
+     "hours": "13.1",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "21 点玩法的重构，“破坏牌型赢也是一种赢”；剧情塞进人头牌，靠摆放位置触发，非常野。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/3100370.jpg"
+     }
+    },
+    {
+     "id": "card-3265700",
+     "appId": "3265700",
+     "title": "吸血鬼爬行者: 屠戮地牢的吸血鬼幸存者",
+     "breaks": [
+      "吸血鬼爬行者:",
+      "屠戮地牢的",
+      "吸血鬼幸存者"
+     ],
+     "tags": [
+      "肉鸽",
+      "卡牌"
+     ],
+     "hours": "12.7",
+     "rec": "S",
+     "rating": 4,
+     "blurb": "割草、肉鸽、卡牌 三件套，爽的直通天灵盖。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/3265700.jpg"
+     }
+    },
+    {
+     "id": "card-2742830",
+     "appId": "2742830",
+     "title": "怪物火车2",
+     "breaks": [],
+     "tags": [
+      "肉鸽",
+      "卡牌",
+      "塔防"
+     ],
+     "hours": "9.1",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "元素融合得不错，有炉石味的美术，有塔防。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/2742830.jpg"
+     }
+    },
+    {
+     "id": "card-601840",
+     "appId": "601840",
+     "title": "欺诈之地",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "肉鸽",
+      "galgame"
+     ],
+     "hours": "4.7",
+     "rec": "B",
+     "rating": 2,
+     "blurb": "双牌组与叙事结合，确实有点东西。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/601840.jpg"
+     }
+    },
+    {
+     "id": "card-1449850",
+     "appId": "1449850",
+     "title": "游戏王 Master Duel",
+     "breaks": [
+      "游戏王",
+      "Master Duel"
+     ],
+     "tags": [
+      "卡牌"
+     ],
+     "hours": "2.7",
+     "rec": "C+",
+     "rating": 4,
+     "blurb": "K 语言真的可以研究一辈子，总有小众变态的combo使你怀疑牌生。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/1449850.jpg"
+     }
+    },
+    {
+     "id": "card-3271280",
+     "appId": "3271280",
+     "title": "菇域幽城",
+     "breaks": [],
+     "tags": [
+      "卡牌",
+      "肉鸽"
+     ],
+     "hours": "2.4",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "出牌决定篝火能做的事情，机制确实很新颖。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/3271280.jpg"
+     }
+    },
+    {
+     "id": "card-1213300",
+     "appId": "1213300",
+     "title": "叛逆神魂 GODSOUL🔥",
+     "breaks": [
+      "叛逆神魂",
+      "GODSOUL🔥"
+     ],
+     "tags": [
+      "肉鸽",
+      "卡牌"
+     ],
+     "hours": "1.9",
+     "rec": "",
+     "rating": 0,
+     "blurb": "模仿 P5R 的美术风格算嘛。",
+     "blur": false,
+     "cover": {
+      "file": "肉鸽、卡牌/1213300.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-jrpg",
+   "name": "JRPG",
+   "fileStem": "04-JRPG",
+   "footerName": "JRPG 篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-2161700",
+     "appId": "2161700",
+     "title": "女神异闻录３ Reload",
+     "breaks": [],
+     "tags": [
+      "JRPG",
+      "回合制"
+     ],
+     "hours": "74.3",
+     "rec": "C+",
+     "rating": 3,
+     "blurb": "美术与音乐依旧无敌，然后没了。",
+     "blur": false,
+     "cover": {
+      "file": "JRPG/2161700.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-horror",
+   "name": "恐怖游戏",
+   "fileStem": "05-恐怖游戏",
+   "footerName": "恐怖游戏篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-3920610",
+     "appId": "3920610",
+     "title": "零 ～红蝶～ REMAKE",
+     "breaks": [],
+     "tags": [
+      "恐怖",
+      "箱庭",
+      "射击"
+     ],
+     "hours": "17.3",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "屋子内的地图是真的箱庭本箱，极其复杂绕弯；开门、捡道具的特写设计不错，不过习惯过后觉得啰嗦拖延，令人矛盾的点。",
+     "blur": false,
+     "cover": {
+      "file": "恐怖/3920610.jpg"
+     }
+    },
+    {
+     "id": "card-2333000",
+     "appId": "2333000",
+     "title": "银松镇",
+     "breaks": [],
+     "tags": [
+      "恐怖",
+      "类银",
+      "解谜"
+     ],
+     "hours": "15.6",
+     "rec": "B+",
+     "rating": 4,
+     "blurb": "寂静岭的味、RE 的谜题、格子危机、类银的地图，四种味道叠在一起，喜欢的会很喜欢。",
+     "blur": false,
+     "cover": {
+      "file": "恐怖/2333000.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-galgame",
+   "name": "galgame",
+   "fileStem": "06-galgame",
+   "footerName": "galgame 篇",
+   "note": "注：十三机兵防卫圈时长记为约数 30~ 小时，按 30 小时计入合计。",
+   "cards": [
+    {
+     "id": "card-hash-79b7",
+     "appId": "",
+     "title": "十三机兵防卫圈",
+     "breaks": [],
+     "tags": [
+      "视觉小说",
+      "科幻",
+      "群像"
+     ],
+     "hours": "30",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "科幻、机甲、时空 题材很吸引人，美术也很有辨识度，非常好看。还有塔防小游戏。",
+     "blur": false,
+     "cover": {
+      "file": "galgame/79b796e240e8fe4baf0061fc155bd741.jpg"
+     }
+    },
+    {
+     "id": "card-1293820",
+     "appId": "1293820",
+     "title": "你和她和她的恋爱。",
+     "breaks": [
+      "你和她和她的",
+      "恋爱。"
+     ],
+     "tags": [
+      "galgame",
+      "meta"
+     ],
+     "hours": "15",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "喜欢黑化、循环，不容错过，赛博女鬼名不虚传，剧情也很懂，也能理解，但就是表现太过头了，导致膈应人。",
+     "blur": false,
+     "cover": {
+      "file": "galgame/1293820.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-action",
+   "name": "动作游戏",
+   "fileStem": "07-动作游戏",
+   "footerName": "动作游戏篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-4115450",
+     "appId": "4115450",
+     "title": "影之刃零",
+     "breaks": [],
+     "tags": [
+      "动作",
+      "武侠"
+     ],
+     "hours": "51.2",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "动作设计确实很亮眼，处决以及多人闪避的时候，都会有特殊的动画，初见还是很有惊喜感的，武器与影武都在推进的时候也有新鲜感。",
+     "blur": false,
+     "cover": {
+      "file": "动作/4115450.jpg"
+     }
+    },
+    {
+     "id": "card-2322010",
+     "appId": "2322010",
+     "title": "战神5",
+     "breaks": [],
+     "tags": [
+      "动作",
+      "箱庭"
+     ],
+     "hours": "39.6",
+     "rec": "S",
+     "rating": 4,
+     "blurb": "弹反手感是目前所有玩过游戏中反馈最爽的，解谜比前作好上不少，地图设计也加了点小箱庭。",
+     "blur": false,
+     "cover": {
+      "file": "动作/2322010.jpg"
+     }
+    },
+    {
+     "id": "card-1888160",
+     "appId": "1888160",
+     "title": "机战佣兵™VI 境界天火™",
+     "breaks": [
+      "机战佣兵™VI",
+      "境界天火™"
+     ],
+     "tags": [
+      "魂系",
+      "动作"
+     ],
+     "hours": "30.2",
+     "rec": "S",
+     "rating": 4,
+     "blurb": "机甲 DIY 与配装深度是核心乐趣，纯粹的爽感。前期难度大，后面解锁武器配件才能爽玩。",
+     "blur": false,
+     "cover": {
+      "file": "动作/1888160.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-metroidvania",
+   "name": "类银河恶魔城",
+   "fileStem": "08-类银河恶魔城",
+   "footerName": "类银河恶魔城篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-1672810",
+     "appId": "1672810",
+     "title": "秘奥",
+     "breaks": [],
+     "tags": [
+      "类银",
+      "手绘"
+     ],
+     "hours": "32.1",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "钢笔阴影的美术极其优秀，唯美的画面搭配BGM，氛围拉满了，手感也很丝滑，各种能力的设计也有意思。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/1672810.jpg"
+     }
+    },
+    {
+     "id": "card-1352930",
+     "appId": "1352930",
+     "title": "勇敢的哈克",
+     "breaks": [],
+     "tags": [
+      "类银",
+      "动作",
+      "探索"
+     ],
+     "hours": "25.3",
+     "rec": "B+",
+     "rating": 4,
+     "blurb": "地图设计确实很不错，但是又爱又恨，隐藏门、机关，审美疲劳。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/1352930.jpg"
+     }
+    },
+    {
+     "id": "card-2059210",
+     "appId": "2059210",
+     "title": "衔尾：龙之铃",
+     "breaks": [],
+     "tags": [
+      "类银",
+      "动作"
+     ],
+     "hours": "16.5",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "日期回溯的设计结合地图设计，确实是个小巧思，对类银能力的开发与应用也很巧妙，实在是体量不够没有过多的使用机会，战斗能接受的话其实挺爽。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/2059210.jpg"
+     }
+    },
+    {
+     "id": "card-2361770",
+     "appId": "2361770",
+     "title": "超级忍 反攻的斩击",
+     "breaks": [],
+     "tags": [
+      "横版",
+      "类银",
+      "动作"
+     ],
+     "hours": "10.4",
+     "rec": "B",
+     "rating": 2,
+     "blurb": "动作手感其实很顶级，火车关是最好玩的。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/2361770.jpg"
+     }
+    },
+    {
+     "id": "card-851100",
+     "appId": "851100",
+     "title": "东方月神夜",
+     "breaks": [],
+     "tags": [
+      "类银",
+      "弹幕"
+     ],
+     "hours": "8.1",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "时停能力超模且爽，擦弹机制鼓励极限躲闪，战斗很优秀。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/851100.jpg"
+     }
+    },
+    {
+     "id": "card-1796220",
+     "appId": "1796220",
+     "title": "莱卡：鲜血铸就",
+     "breaks": [],
+     "tags": [
+      "类银",
+      "射击"
+     ],
+     "hours": "6.2",
+     "rec": "C+",
+     "rating": 4,
+     "blurb": "美术与音乐优秀，摩托+射击+类银的组合在同类里独一份。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/1796220.jpg"
+     }
+    },
+    {
+     "id": "card-2951770",
+     "appId": "2951770",
+     "title": "闰跃之年 Leap Year",
+     "breaks": [
+      "闰跃之年",
+      "Leap Year"
+     ],
+     "tags": [
+      "类银",
+      "平台跳跃",
+      "解谜"
+     ],
+     "hours": "3.4",
+     "rec": "B",
+     "rating": 4,
+     "blurb": "地图设计满分，谜题满分。",
+     "blur": false,
+     "cover": {
+      "file": "类银河恶魔城/2951770.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-puzzle",
+   "name": "解谜游戏",
+   "fileStem": "09-解谜游戏",
+   "footerName": "解谜游戏篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-4160210",
+     "appId": "4160210",
+     "title": "The Artisan of Glimmith",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "纸笔",
+      "逻辑"
+     ],
+     "hours": "51.7",
+     "rec": "S",
+     "rating": 5,
+     "blurb": "有趣的纸笔谜题，机制复杂，不可多得的电子榨菜，解开一道就是爽，我要化身做题家！",
+     "blur": false,
+     "cover": {
+      "file": "解谜/4160210.jpg"
+     }
+    },
+    {
+     "id": "card-1052990",
+     "appId": "1052990",
+     "title": "怪兽远征",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "推箱子",
+      "箱庭"
+     ],
+     "hours": "41.6",
+     "rec": "A+",
+     "rating": 5,
+     "blurb": "把推箱子玩法放进箱庭地图与开放世界结构里，确实牛逼，雪人的多岛联动脑洞极大。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/1052990.jpg"
+     }
+    },
+    {
+     "id": "card-1999520",
+     "appId": "1999520",
+     "title": "CATO 黄油猫",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "平台跳跃"
+     ],
+     "hours": "22.1",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "黄油面包+猫的悖论做成平台解谜，机制干净有趣。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/1999520.jpg"
+     }
+    },
+    {
+     "id": "card-2401970",
+     "appId": "2401970",
+     "title": "逆转检察官 1&2 御剑精选集",
+     "breaks": [
+      "逆转检察官 1&2",
+      "御剑精选集"
+     ],
+     "tags": [
+      "视觉小说",
+      "解谜"
+     ],
+     "hours": "17.3",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "逆检 1 的走私案主线关联紧密，每章案件互相铺垫，展开完整。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/2401970.jpg"
+     }
+    },
+    {
+     "id": "card-2983140",
+     "appId": "2983140",
+     "title": "无罪之庭",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "视觉小说"
+     ],
+     "hours": "13.9",
+     "rec": "C",
+     "rating": 2,
+     "blurb": "迷惑行为很多（嫌疑人发现尸体太害怕，于是把血迹擦掉、把尸体推走、做完再回宿舍躲起来、最后报警）。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/2983140.jpg"
+     }
+    },
+    {
+     "id": "card-3249380",
+     "appId": "3249380",
+     "title": "Piece by Piece",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "休闲"
+     ],
+     "hours": "13.1",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "创意新颖，拼图铺路收集物品，每关有独立机制，后面还有机制融合，难度循环渐进。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/3249380.jpg"
+     }
+    },
+    {
+     "id": "card-4164310",
+     "appId": "4164310",
+     "title": "这是谐音梗",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "休闲"
+     ],
+     "hours": "12.7",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "谐音梗冷到抽象，纯对电波。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/4164310.jpg"
+     }
+    },
+    {
+     "id": "card-1304610",
+     "appId": "1304610",
+     "title": "Lab Rat",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "推箱子",
+      "meta"
+     ],
+     "hours": "8.9",
+     "rec": "S",
+     "rating": 4,
+     "blurb": "甜品级的解谜推箱子，难度恰到好处，指引优秀，碰撞与染色机制简单有趣，还有个叨叨念念的 AI，有meta元素。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/1304610.jpg"
+     }
+    },
+    {
+     "id": "card-1567440",
+     "appId": "1567440",
+     "title": "内饭盒 - inbento",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "休闲"
+     ],
+     "hours": "6.6",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "合格的填充类解谜，配合翻转、重叠、换位置拼出所需图形，很温馨。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/1567440.jpg"
+     }
+    },
+    {
+     "id": "card-1628610",
+     "appId": "1628610",
+     "title": "Pâquerette Down the Bunburrows",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "推箱子"
+     ],
+     "hours": "2.8",
+     "rec": "B+",
+     "rating": 3,
+     "blurb": "兔子有一套自洽的行为模式，双兔叠加还能生成兔宝宝，只能说很骚；还有道具、砸墙，甚至能破序跳关。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/1628610.jpg"
+     }
+    },
+    {
+     "id": "card-1931770",
+     "appId": "1931770",
+     "title": "巴别塔圣歌",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "箱庭"
+     ],
+     "hours": "1.3",
+     "rec": "B",
+     "rating": 4,
+     "blurb": "破解文字的玩法新颖小众，创意满分。",
+     "blur": false,
+     "cover": {
+      "file": "解谜/1931770.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-other",
+   "name": "其他类型",
+   "fileStem": "10-其他类型",
+   "footerName": "其他类型篇",
+   "note": "",
+   "cards": [
+    {
+     "id": "card-2589500",
+     "appId": "2589500",
+     "title": "呓语小镇",
+     "breaks": [],
+     "tags": [
+      "经营",
+      "休闲",
+      "meta"
+     ],
+     "hours": "17.9",
+     "rec": "S",
+     "rating": 5,
+     "blurb": "收纳摆放类玩法，融入了一个温馨的好故事，BGM 很好听；搭时光机帮科学家的爷爷收拾房间，有被感动到。",
+     "blur": false,
+     "cover": {
+      "file": "其他/2589500.jpg"
+     }
+    },
+    {
+     "id": "card-1135690",
+     "appId": "1135690",
+     "title": "Unpacking",
+     "breaks": [],
+     "tags": [
+      "解谜",
+      "休闲"
+     ],
+     "hours": "5.7",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "收纳整理叙事，从儿童、单身上班到进入同居，生活用品一点点变化的小细节做得很好，剧情融入玩法收纳这点确实很细腻。",
+     "blur": false,
+     "cover": {
+      "file": "其他/1135690.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "group-color",
+   "name": "COLOR GAME",
+   "fileStem": "11-COLOR-GAME",
+   "footerName": "COLOR GAME 篇",
+   "note": "注：本类按文档统计 21 款 · 194.3 小时；「碎片/color」仅含 3 款封面，其余 18 款封面取自海报素材（poster/assets/covers）；本类封面均已做模糊处理。",
+   "cards": [
+    {
+     "id": "card-1793250",
+     "appId": "1793250",
+     "title": "带我去地下城吧",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "卡牌",
+      "肉鸽",
+      "RPG"
+     ],
+     "hours": "24.2",
+     "rec": "S",
+     "rating": 5,
+     "blurb": "类似低配版超时空方舟，不过有自己的巧思设计，卡牌游玩性还是可以的，加上剧情与(I-I)都在线，后宫大团圆，很难不推荐。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\1793250.jpg"
+     }
+    },
+    {
+     "id": "card-3825660",
+     "appId": "3825660",
+     "title": "异世界big牢二",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "卡牌",
+      "肉鸽"
+     ],
+     "hours": "19.2",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "类小丑牌的玩法，卡牌立绘挺不错。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\3825660.jpg"
+     }
+    },
+    {
+     "id": "card-2458860",
+     "appId": "2458860",
+     "title": "夏色四叶草",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "SLG"
+     ],
+     "hours": "17.7",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "（修女懂得都懂）。(西G)无敌。全能男主，不憋屈，不烧心。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2458860.jpg"
+     }
+    },
+    {
+     "id": "card-2997980",
+     "appId": "2997980",
+     "title": "乡间拾趣夏日谈",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "galgame"
+     ],
+     "hours": "12.3",
+     "rec": "S+",
+     "rating": 5,
+     "blurb": "剧情温馨有力量，夏日味的 BGM，(西G)合格，没想到我的大头也流泪了，双头释放。",
+     "blur": true,
+     "cover": {
+      "file": "color/2997980.jpg"
+     }
+    },
+    {
+     "id": "card-1227890",
+     "appId": "1227890",
+     "title": "夏日狂想曲：乡间的难忘回忆",
+     "breaks": [
+      "夏日狂想曲：",
+      "乡间的难忘回忆"
+     ],
+     "tags": [
+      "黄油",
+      "SLG"
+     ],
+     "hours": "10.9",
+     "rec": "A+",
+     "rating": 5,
+     "blurb": "像素界最严厉的父亲，童趣画本不错，还有无敌的 (I-I)（西G）。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\1227890.jpg"
+     }
+    },
+    {
+     "id": "card-3241760",
+     "appId": "3241760",
+     "title": "狐妖的night直播",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "策略"
+     ],
+     "hours": "10.9",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "（西G）顶级，然后没了。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\3241760.jpg"
+     }
+    },
+    {
+     "id": "card-2274980",
+     "appId": "2274980",
+     "title": "隔壁独自一人 2",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "SLG"
+     ],
+     "hours": "10",
+     "rec": "C+",
+     "rating": 4,
+     "blurb": "随着推进，日程表会越排越密，制造偶遇就有成就感，心理描写挺牛的。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2274980.jpg"
+     }
+    },
+    {
+     "id": "card-3711590",
+     "appId": "3711590",
+     "title": "45号电车",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "解谜"
+     ],
+     "hours": "9.8",
+     "rec": "S",
+     "rating": 5,
+     "blurb": "剧情、角色、玩法、（西G）各方面都在线，有反转，有角色塑造。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\3711590.jpg"
+     }
+    },
+    {
+     "id": "card-2460070",
+     "appId": "2460070",
+     "title": "半妖忍JK",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "肉鸽",
+      "卡牌"
+     ],
+     "hours": "9.7",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "（西G）不错，还有高贵的动画op。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2460070.jpg"
+     }
+    },
+    {
+     "id": "card-2639100",
+     "appId": "2639100",
+     "title": "Inari",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "SLG"
+     ],
+     "hours": "9.2",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "中规中矩，没有明显短板；Q 版+立绘的组合很不错。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2639100.jpg"
+     }
+    },
+    {
+     "id": "card-3044740",
+     "appId": "3044740",
+     "title": "成为最能肝的VTuber吧！",
+     "breaks": [
+      "成为最能肝的",
+      "VTuber 吧！"
+     ],
+     "tags": [
+      "黄油",
+      "策略"
+     ],
+     "hours": "8.5",
+     "rec": "B",
+     "rating": 4,
+     "blurb": "（西G）顶级，直播风波事件有意思。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\3044740.jpg"
+     }
+    },
+    {
+     "id": "card-2090810",
+     "appId": "2090810",
+     "title": "超能 X 天使",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "肉鸽",
+      "卡牌"
+     ],
+     "hours": "8.4",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "卡牌简单好玩易上手，剧情也还OK，是目前类杀戮尖塔卡牌里做得最好的。",
+     "blur": true,
+     "cover": {
+      "file": "color/2090810.jpg"
+     }
+    },
+    {
+     "id": "card-2755480",
+     "appId": "2755480",
+     "title": "社群审查 DX",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "解谜"
+     ],
+     "hours": "6",
+     "rec": "S",
+     "rating": 5,
+     "blurb": "（西G）太夯，类找茬玩法，很多图是“芒果大合集”，会心一笑。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2755480.jpg"
+     }
+    },
+    {
+     "id": "card-2824570",
+     "appId": "2824570",
+     "title": "星的归还者",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "塔防"
+     ],
+     "hours": "6",
+     "rec": "C+",
+     "rating": 4,
+     "blurb": "横版塔防，司令下塔女英雄给加强狠狠关注，实在抽象。",
+     "blur": true,
+     "cover": {
+      "file": "color/2824570.jpg"
+     }
+    },
+    {
+     "id": "card-2109460",
+     "appId": "2109460",
+     "title": "乡村狂想曲",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "经营"
+     ],
+     "hours": "5.9",
+     "rec": "B",
+     "rating": 3,
+     "blurb": "大学生下乡建设，其实内核是不错的。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2109460.jpg"
+     }
+    },
+    {
+     "id": "card-3628950",
+     "appId": "3628950",
+     "title": "继承者 : 黛莉菈的冒险",
+     "breaks": [
+      "继承者 :",
+      "黛莉菈的冒险"
+     ],
+     "tags": [
+      "黄油",
+      "类银"
+     ],
+     "hours": "5.3",
+     "rec": "A",
+     "rating": 4,
+     "blurb": "有合格的手感与地图设计与（西G）。无需多言。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\3628950.jpg"
+     }
+    },
+    {
+     "id": "card-4466620",
+     "appId": "4466620",
+     "title": "SiNiSistar 2",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "横版"
+     ],
+     "hours": "5.2",
+     "rec": "C+",
+     "rating": 2,
+     "blurb": "怪物xxxxx ppppp，比前作升级了地图与战斗。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\4466620.jpg"
+     }
+    },
+    {
+     "id": "card-2273420",
+     "appId": "2273420",
+     "title": "管理员的窥视",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "解谜"
+     ],
+     "hours": "5",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "文字点击线索关联，（I-I）顶级。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\2273420.jpg"
+     }
+    },
+    {
+     "id": "card-1897120",
+     "appId": "1897120",
+     "title": "幸福的二人房",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "SLG"
+     ],
+     "hours": "4.9",
+     "rec": "C+",
+     "rating": 2,
+     "blurb": "无。南姐性格很不错，人物还是有辨识度也挺喜欢的。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\1897120.jpg"
+     }
+    },
+    {
+     "id": "card-3830690",
+     "appId": "3830690",
+     "title": "精灵忍者逃走中 3D",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "SLG",
+      "回合制"
+     ],
+     "hours": "3.5",
+     "rec": "A",
+     "rating": 3,
+     "blurb": "剧情不错，（西G）不错，傻憨憨徒弟一口一句“师~傅~”很可爱。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\3830690.jpg"
+     }
+    },
+    {
+     "id": "card-1794780",
+     "appId": "1794780",
+     "title": "SiNiSistar",
+     "breaks": [],
+     "tags": [
+      "黄油",
+      "横版"
+     ],
+     "hours": "1.7",
+     "rec": "C",
+     "rating": 2,
+     "blurb": "怪物xxxxx ppppp。",
+     "blur": true,
+     "cover": {
+      "localPath": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\poster\\assets\\covers\\1794780.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

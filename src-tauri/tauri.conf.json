@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' http://127.0.0.1:54088; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:54088 ws://127.0.0.1:54088 https://cdn.cloudflare.steamstatic.com; img-src 'self' asset: http://asset.localhost steam-image: http://steam-image.localhost https://steam-image.localhost https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com https://steamcdn-a.akamaihd.net https://media.steampowered.com data: blob:; style-src 'self' 'unsafe-inline' http://127.0.0.1:54088; font-src 'self' data: http://127.0.0.1:54088"
+      "csp": "default-src 'self' http://127.0.0.1:54088; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:54088 ws://127.0.0.1:54088 steam-image: http://steam-image.localhost https://steam-image.localhost https://cdn.cloudflare.steamstatic.com; img-src 'self' asset: http://asset.localhost steam-image: http://steam-image.localhost https://steam-image.localhost https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com https://steamcdn-a.akamaihd.net https://media.steampowered.com data: blob:; style-src 'self' 'unsafe-inline' http://127.0.0.1:54088; font-src 'self' data: http://127.0.0.1:54088"
     }
   },
   "bundle": {

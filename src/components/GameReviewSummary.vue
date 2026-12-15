@@ -5,6 +5,7 @@ import type { ImageAsset } from '../shared/common/contracts/image-library'
 import { pickLocalImages } from '../shared/common/local-image-picker'
 import { recommendationClass } from '../shared/game-review/formatting'
 import type { RankedGameReview } from '../shared/game-review/ranking'
+import { steamLibraryCoverUrl } from '../shared/game-review/cover'
 import { imageGroupLabel } from '../shared/image-library/file-name-config'
 
 const props = defineProps<{
@@ -31,6 +32,14 @@ let previousBodyOverflow = ''
 
 function coverUrl(game: RankedGameReview): string {
   return coverOverrides[game.appId] || game.coverUrl
+}
+
+// 旧的本地封面可能已被 Steam 清理，加载失败时退回官方 CDN，避免总结图出现空白封面。
+function handleCoverError(game: RankedGameReview): void {
+  if (game.appId.startsWith('custom-')) return
+
+  const fallback = steamLibraryCoverUrl(game.appId)
+  if (coverUrl(game) !== fallback) coverOverrides[game.appId] = fallback
 }
 
 function imageTypeLabel(image: ImageAsset): string {
@@ -235,7 +244,12 @@ onBeforeUnmount(() => {
                 @keydown.enter="openImagePicker(game)"
                 @keydown.space.prevent="openImagePicker(game)"
               >
-                <img v-if="coverUrl(game)" :src="coverUrl(game)" :alt="game.appName" />
+                <img
+                  v-if="coverUrl(game)"
+                  :src="coverUrl(game)"
+                  :alt="game.appName"
+                  @error="handleCoverError(game)"
+                />
                 <div v-else class="cover-fallback"></div>
                 <div class="cover-shade"></div>
                 <span class="rank-number" :style="rankNumberStyle(game.rank)">
@@ -266,7 +280,12 @@ onBeforeUnmount(() => {
                 @keydown.enter="openImagePicker(game)"
                 @keydown.space.prevent="openImagePicker(game)"
               >
-                <img v-if="coverUrl(game)" :src="coverUrl(game)" :alt="game.appName" />
+                <img
+                  v-if="coverUrl(game)"
+                  :src="coverUrl(game)"
+                  :alt="game.appName"
+                  @error="handleCoverError(game)"
+                />
                 <div v-else class="cover-fallback"></div>
                 <div class="cover-shade"></div>
                 <span class="rank-number" :style="rankNumberStyle(game.rank)">{{ String(game.rank).padStart(2, '0') }}</span>
